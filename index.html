@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة الحل الذكي | لوحة التحكم</title>
+  <title>moosama_10 | لوحة التحكم</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -43,8 +43,11 @@
       </div>
     </div>
   </header>
-  <div class="container tabs-bar" role="tablist"><button type="button" class="tab-btn active" data-tab="run" role="tab">المُشغّل التلقائي</button><button type="button" class="tab-btn" data-tab="bank" role="tab">قاعدة الإجابات <span class="badge-beta" id="bankCountBadge">0</span></button></div>
 
+  <div class="container tabs-bar" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="run" role="tab">المُشغّل التلقائي</button>
+    <button type="button" class="tab-btn" data-tab="bank" role="tab">قاعدة الإجابات <span class="badge-beta" id="bankCountBadge">0</span></button>
+  </div>
 
   <main id="tab-run" class="container dashboard-grid">
     <aside class="wizard-column">
@@ -55,25 +58,13 @@
         </div>
 
         <nav class="stepper" aria-label="خطوات الإعداد">
-          <button type="button" class="step-dot active" data-step-btn="1">
-            <span>1</span>
-            <small>السنة</small>
-          </button>
+          <button type="button" class="step-dot active" data-step-btn="1"><span>1</span><small>السنة</small></button>
           <div class="step-line"></div>
-          <button type="button" class="step-dot" data-step-btn="2">
-            <span>2</span>
-            <small>المنهج</small>
-          </button>
+          <button type="button" class="step-dot" data-step-btn="2"><span>2</span><small>المنهج</small></button>
           <div class="step-line"></div>
-          <button type="button" class="step-dot" data-step-btn="3">
-            <span>3</span>
-            <small>البيانات</small>
-          </button>
+          <button type="button" class="step-dot" data-step-btn="3"><span>3</span><small>البيانات</small></button>
           <div class="step-line"></div>
-          <button type="button" class="step-dot" data-step-btn="4">
-            <span>4</span>
-            <small>المادة</small>
-          </button>
+          <button type="button" class="step-dot" data-step-btn="4"><span>4</span><small>المادة</small></button>
         </nav>
 
         <form id="wizardForm" novalidate>
@@ -82,17 +73,11 @@
             <div class="option-grid">
               <label class="choice-card">
                 <input type="radio" name="year" value="1" />
-                <div class="choice-body">
-                  <strong>أولى ثانوي</strong>
-                  <span>الصف الأول الثانوي</span>
-                </div>
+                <div class="choice-body"><strong>أولى ثانوي</strong><span>الصف الأول الثانوي</span></div>
               </label>
               <label class="choice-card">
                 <input type="radio" name="year" value="2" />
-                <div class="choice-body">
-                  <strong>ثانية ثانوي</strong>
-                  <span>الصف الثاني الثانوي</span>
-                </div>
+                <div class="choice-body"><strong>ثانية ثانوي</strong><span>الصف الثاني الثانوي</span></div>
               </label>
             </div>
             <p class="field-error" id="err-year" role="alert"></p>
@@ -103,17 +88,11 @@
             <div class="option-grid">
               <label class="choice-card">
                 <input type="radio" name="track" value="general" />
-                <div class="choice-body">
-                  <strong>عام (عربي)</strong>
-                  <span>المقررات باللغة العربية</span>
-                </div>
+                <div class="choice-body"><strong>عام (عربي)</strong><span>المقررات باللغة العربية</span></div>
               </label>
               <label class="choice-card">
                 <input type="radio" name="track" value="en" />
-                <div class="choice-body">
-                  <strong>لغات (English Track)</strong>
-                  <span>المقررات باللغة الإنجليزية</span>
-                </div>
+                <div class="choice-body"><strong>لغات (English Track)</strong><span>المقررات باللغة الإنجليزية</span></div>
               </label>
             </div>
             <p class="field-error" id="err-track" role="alert"></p>
@@ -121,24 +100,19 @@
 
           <div class="wizard-step" data-step="3">
             <h3 class="step-title">الخطوة 3: بيانات الدخول للمنصة</h3>
-
             <div class="form-group">
               <label for="usernameInput">اسم المستخدم أو البريد</label>
               <input type="text" id="usernameInput" name="username" placeholder="أدخل اسم المستخدم" autocomplete="off" />
               <p class="field-error" id="err-username" role="alert"></p>
             </div>
-
             <div class="form-group">
               <label for="passwordInput">كلمة المرور</label>
               <div class="password-wrapper">
                 <input type="password" id="passwordInput" name="password" placeholder="أدخل كلمة المرور" autocomplete="new-password" />
-                <button type="button" id="togglePasswordBtn" class="icon-btn" aria-label="إظهار أو إخفاء كلمة المرور">
-                  إظهار
-                </button>
+                <button type="button" id="togglePasswordBtn" class="icon-btn" aria-label="إظهار أو إخفاء كلمة المرور">إظهار</button>
               </div>
               <p class="field-error" id="err-password" role="alert"></p>
             </div>
-
             <p class="privacy-note">تُستخدم البيانات خلال الجلسة فقط ولا تُحفظ على القرص.</p>
           </div>
 
@@ -179,9 +153,7 @@
           <div class="wizard-footer">
             <button type="button" id="prevStepBtn" class="btn btn-secondary" hidden>رجوع</button>
             <button type="button" id="nextStepBtn" class="btn btn-primary">التالي</button>
-            <button type="submit" id="startRunBtn" class="btn btn-accent" disabled hidden>
-              ابدأ الحل التلقائي
-            </button>
+            <button type="submit" id="startRunBtn" class="btn btn-accent" disabled hidden>ابدأ الحل التلقائي</button>
             <button type="button" id="stopRunBtn" class="btn btn-danger" hidden>إيقاف الجلسة</button>
           </div>
         </form>
@@ -218,10 +190,13 @@
       <article class="glass-card log-card">
         <div class="card-header-inline">
           <h3>سجل التنفيذ المباشر</h3>
-          <div class="log-controls"><label class="checkbox-label"><input type="checkbox" id="autoScrollCheck" checked /><span>تمرير تلقائي</span></label><button type="button" id="clearLogsBtn" class="btn-outline-sm">مسح</button></div>
+          <div class="log-controls">
+            <label class="checkbox-label"><input type="checkbox" id="autoScrollCheck" checked /><span>تمرير تلقائي</span></label>
+            <button type="button" id="clearLogsBtn" class="btn-outline-sm">مسح</button>
+          </div>
         </div>
         <div class="log-box" id="logBox" aria-live="polite">
-          <div class="log-line muted-text">[النظام] تم تهيئة الواجهة بنجاح. أكمل معالج الخطوات للبدء.</div>
+          <div class="log-line log-muted">[النظام] تم تهيئة الواجهة بنجاح. أكمل معالج الخطوات للبدء.</div>
         </div>
       </article>
 
@@ -236,10 +211,51 @@
       </article>
     </section>
   </main>
-  <section id="tab-bank" class="container bank-section" hidden><div class="stats-grid"><div class="stat-card"><small>إجمالي الأسئلة</small><strong id="statTotal">0</strong></div><div class="stat-card"><small>المستويات</small><strong id="statLevels">0</strong></div><div class="stat-card"><small>أسئلة الاختبارات</small><strong id="statExams">0</strong></div><div class="stat-card"><small>المتاح للنسخ</small><strong id="statUnlocked">0</strong></div></div><div class="glass-card" style="margin-bottom:16px;"><div class="bank-filters"><input type="search" id="bankSearchInput" placeholder="ابحث في الأسئلة أو الإجابات..." /><select id="bankSubjectFilter"><option value="all">كل المواد</option></select><select id="bankLevelFilter"><option value="all">كل المستويات</option><option value="1">المستوى 1</option><option value="2">المستوى 2</option><option value="3">المستوى 3</option></select><select id="bankTypeFilter"><option value="all">دروس واختبارات</option><option value="lesson">دروس فقط</option><option value="exam">اختبارات فقط</option></select></div><div id="bankListContainer" class="bank-list"></div><div class="pagination-bar"><button type="button" id="bankPrevBtn" class="btn-outline-sm">السابق</button><span class="muted-text" id="bankPageInfo">صفحة 1</span><button type="button" id="bankNextBtn" class="btn-outline-sm">التالي</button></div></div></section>
 
+  <section id="tab-bank" class="container bank-section" hidden>
+    <div class="stats-grid">
+      <div class="stat-card"><small>إجمالي الأسئلة</small><strong id="statTotal">0</strong></div>
+      <div class="stat-card"><small>المستويات</small><strong id="statLevels">0</strong></div>
+      <div class="stat-card"><small>أسئلة الاختبارات</small><strong id="statExams">0</strong></div>
+      <div class="stat-card"><small>المتاح للنسخ</small><strong id="statUnlocked">0</strong></div>
+    </div>
+    <div class="glass-card" style="margin-bottom:16px;">
+      <div class="bank-filters">
+        <input type="search" id="bankSearchInput" placeholder="ابحث في الأسئلة أو الإجابات..." />
+        <select id="bankSubjectFilter"><option value="all">كل المواد</option></select>
+        <select id="bankLevelFilter">
+          <option value="all">كل المستويات</option>
+          <option value="1">المستوى 1</option>
+          <option value="2">المستوى 2</option>
+          <option value="3">المستوى 3</option>
+        </select>
+        <select id="bankTypeFilter">
+          <option value="all">دروس واختبارات</option>
+          <option value="lesson">دروس فقط</option>
+          <option value="exam">اختبارات فقط</option>
+        </select>
+      </div>
+      <div id="bankListContainer" class="bank-list"></div>
+      <div class="pagination-bar">
+        <button type="button" id="bankPrevBtn" class="btn-outline-sm">السابق</button>
+        <span class="muted-text" id="bankPageInfo">صفحة 1</span>
+        <button type="button" id="bankNextBtn" class="btn-outline-sm">التالي</button>
+      </div>
+    </div>
+  </section>
 
-  <div class="modal-backdrop" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden><div class="glass-card modal-card"><div class="card-header-inline"><h3 id="modalTitle">انضم إلى مجتمع التحديثات</h3><button type="button" id="closeModalBtn" class="btn-outline-sm">إغلاق</button></div><p class="muted-text" style="margin-bottom:16px;">تابع آخر التحديثات وملفات قاعدة الإجابات عبر Telegram.</p><a href="https://t.me/YOUR_CHANNEL" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="display:block;">فتح قناة Telegram</a></div></div><div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <div class="modal-backdrop" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="glass-card modal-card">
+      <div class="card-header-inline">
+        <h3 id="modalTitle">محمد اسامة حل منصة sprix مجانا</h3>
+        <button type="button" id="closeModalBtn" class="btn-outline-sm" aria-label="إغلاق النافذة">إغلاق</button>
+      </div>
+      <p class="muted-text" style="margin-bottom: 16px;">انضم إلى الجروب لمتابعة التحديثات، ملفات قاعدة الإجابات، وشروحات حل منصة Sprix مجانًا.</p>
+      <a href="https://t.me/moosama_10" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="display:block; text-align:center;">انضم إلى جروب Telegram</a>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
   <script type="module" src="./src/js/app.js"></script>
 </body>
 </html>
