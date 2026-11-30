@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local Runner API Contract",
+  "endpoints": {
+    "GET /api/auth/me": {
+      "response": {
+        "role": "runner",
+        "mode": "string",
+        "concurrency": 1
+      }
+    },
+    "POST /api/solve/start": {
+      "request": {
+        "subjectId": "string",
+        "loginUrl": "uri",
+        "targetUrl": "uri",
+        "username": "string",
+        "password": "string",
+        "maxSteps": "integer",
+        "skipOverlays": "boolean"
+      },
+      "response": {
+        "ok": "boolean",
+        "runId": "string"
+      }
+    },
+    "POST /api/solve/stop": {
+      "request": {
+        "runId": "string"
+      },
+      "response": {
+        "ok": "boolean"
+      }
+    },
+    "GET /api/solve/status": {
+      "query": {
+        "since": "integer"
+      },
+      "response": {
+        "runId": "string",
+        "state": "string",
+        "phase": "string",
+        "progress": "integer",
+        "logs": "array"
+      }
+    },
+    "GET /api/solve/screenshot": {
+      "query": {
+        "version": "integer"
+      },
+      "response": {
+        "updated": "boolean",
+        "version": "integer",
+        "dataUrl": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.env
+runner/.env
+.DS_Store

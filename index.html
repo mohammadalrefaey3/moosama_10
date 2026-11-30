@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة الحل الذكي | لوحة التحكم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/styles/tokens.css" />
+  <link rel="stylesheet" href="./src/styles/base.css" />
+  <link rel="stylesheet" href="./src/styles/layout.css" />
+  <link rel="stylesheet" href="./src/styles/components.css" />
+  <link rel="stylesheet" href="./src/styles/bank.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">moosama_10 <span class="badge-beta">PRO</span></h1>
+          <p class="brand-sub">حلول مؤتمتة وقاعدة إجابات ذكية</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="openCommunityBtn" class="btn-outline-sm">مجتمع Telegram</button>
+        <div class="status-pill" id="globalStatusPill" data-state="idle">
+          <span class="pulse-dot"></span>
+          <span id="globalStatusText">جاهز للبدء</span>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="container tabs-bar" role="tablist"><button type="button" class="tab-btn active" data-tab="run" role="tab">المُشغّل التلقائي</button><button type="button" class="tab-btn" data-tab="bank" role="tab">قاعدة الإجابات <span class="badge-beta" id="bankCountBadge">0</span></button></div>
+
+
+  <main id="tab-run" class="container dashboard-grid">
+    <aside class="wizard-column">
+      <section class="glass-card wizard-card" aria-labelledby="wizardHeading">
+        <div class="card-header">
+          <h2 id="wizardHeading">شغّل الحل التلقائي وسيب الباقي عليه</h2>
+          <p class="muted-text">أكمل الخطوات الأربع لتهيئة الجلسة وبدء التنفيذ.</p>
+        </div>
+
+        <nav class="stepper" aria-label="خطوات الإعداد">
+          <button type="button" class="step-dot active" data-step-btn="1">
+            <span>1</span>
+            <small>السنة</small>
+          </button>
+          <div class="step-line"></div>
+          <button type="button" class="step-dot" data-step-btn="2">
+            <span>2</span>
+            <small>المنهج</small>
+          </button>
+          <div class="step-line"></div>
+          <button type="button" class="step-dot" data-step-btn="3">
+            <span>3</span>
+            <small>البيانات</small>
+          </button>
+          <div class="step-line"></div>
+          <button type="button" class="step-dot" data-step-btn="4">
+            <span>4</span>
+            <small>المادة</small>
+          </button>
+        </nav>
+
+        <form id="wizardForm" novalidate>
+          <div class="wizard-step active" data-step="1">
+            <h3 class="step-title">الخطوة 1: اختر السنة الدراسية</h3>
+            <div class="option-grid">
+              <label class="choice-card">
+                <input type="radio" name="year" value="1" />
+                <div class="choice-body">
+                  <strong>أولى ثانوي</strong>
+                  <span>الصف الأول الثانوي</span>
+                </div>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="year" value="2" />
+                <div class="choice-body">
+                  <strong>ثانية ثانوي</strong>
+                  <span>الصف الثاني الثانوي</span>
+                </div>
+              </label>
+            </div>
+            <p class="field-error" id="err-year" role="alert"></p>
+          </div>
+
+          <div class="wizard-step" data-step="2">
+            <h3 class="step-title">الخطوة 2: اختر نوع المنهج</h3>
+            <div class="option-grid">
+              <label class="choice-card">
+                <input type="radio" name="track" value="general" />
+                <div class="choice-body">
+                  <strong>عام (عربي)</strong>
+                  <span>المقررات باللغة العربية</span>
+                </div>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="track" value="en" />
+                <div class="choice-body">
+                  <strong>لغات (English Track)</strong>
+                  <span>المقررات باللغة الإنجليزية</span>
+                </div>
+              </label>
+            </div>
+            <p class="field-error" id="err-track" role="alert"></p>
+          </div>
+
+          <div class="wizard-step" data-step="3">
+            <h3 class="step-title">الخطوة 3: بيانات الدخول للمنصة</h3>
+
+            <div class="form-group">
+              <label for="usernameInput">اسم المستخدم أو البريد</label>
+              <input type="text" id="usernameInput" name="username" placeholder="أدخل اسم المستخدم" autocomplete="off" />
+              <p class="field-error" id="err-username" role="alert"></p>
+            </div>
+
+            <div class="form-group">
+              <label for="passwordInput">كلمة المرور</label>
+              <div class="password-wrapper">
+                <input type="password" id="passwordInput" name="password" placeholder="أدخل كلمة المرور" autocomplete="new-password" />
+                <button type="button" id="togglePasswordBtn" class="icon-btn" aria-label="إظهار أو إخفاء كلمة المرور">
+                  إظهار
+                </button>
+              </div>
+              <p class="field-error" id="err-password" role="alert"></p>
+            </div>
+
+            <p class="privacy-note">تُستخدم البيانات خلال الجلسة فقط ولا تُحفظ على القرص.</p>
+          </div>
+
+          <div class="wizard-step" data-step="4">
+            <h3 class="step-title">الخطوة 4: اختر المادة الدراسية</h3>
+            <div id="subjectsContainer" class="subjects-list"></div>
+            <p class="field-error" id="err-subject" role="alert"></p>
+
+            <details class="advanced-box">
+              <summary>إعدادات الروابط والخطوات (اختياري)</summary>
+              <div class="advanced-fields">
+                <div class="form-group">
+                  <label for="loginUrlInput">رابط تسجيل الدخول (Login URL)</label>
+                  <input type="url" id="loginUrlInput" name="loginUrl" dir="ltr" />
+                  <p class="field-error" id="err-loginUrl" role="alert"></p>
+                </div>
+                <div class="form-group">
+                  <label for="targetUrlInput">رابط الهدف (Target URL)</label>
+                  <input type="url" id="targetUrlInput" name="targetUrl" dir="ltr" />
+                  <p class="field-error" id="err-targetUrl" role="alert"></p>
+                </div>
+                <div class="row-2">
+                  <div class="form-group">
+                    <label for="maxStepsInput">الحد الأقصى للخطوات</label>
+                    <input type="number" id="maxStepsInput" name="maxSteps" value="50" min="1" max="500" />
+                  </div>
+                  <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                      <input type="checkbox" id="skipOverlaysInput" checked />
+                      <span>تخطي النوافذ المنبثقة</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="wizard-footer">
+            <button type="button" id="prevStepBtn" class="btn btn-secondary" hidden>رجوع</button>
+            <button type="button" id="nextStepBtn" class="btn btn-primary">التالي</button>
+            <button type="submit" id="startRunBtn" class="btn btn-accent" disabled hidden>
+              ابدأ الحل التلقائي
+            </button>
+            <button type="button" id="stopRunBtn" class="btn btn-danger" hidden>إيقاف الجلسة</button>
+          </div>
+        </form>
+      </section>
+    </aside>
+
+    <section class="monitor-column">
+      <div class="monitor-top-grid">
+        <article class="glass-card">
+          <div class="card-header-inline">
+            <h3>حالة الجلسة</h3>
+            <span class="badge-muted" id="phaseBadge">في انتظار الإعداد</span>
+          </div>
+          <p class="muted-text" id="phaseActivityText">اختر السنة والمنهج والمادة من المعالج للبدء.</p>
+          <p class="url-caption" id="phaseUrlText" dir="ltr"></p>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressBar" style="width: 0%;"></div>
+          </div>
+        </article>
+
+        <article class="glass-card">
+          <div class="card-header-inline">
+            <h3>حالة الطابور (Queue)</h3>
+            <span class="badge-muted">محلي</span>
+          </div>
+          <div class="queue-stats">
+            <div><small>الموضع</small><strong id="queuePos">-</strong></div>
+            <div><small>النشطة</small><strong id="queueActive">0 / 1</strong></div>
+            <div><small>الحالة</small><strong id="queueMsg">متاح</strong></div>
+          </div>
+        </article>
+      </div>
+
+      <article class="glass-card log-card">
+        <div class="card-header-inline">
+          <h3>سجل التنفيذ المباشر</h3>
+          <div class="log-controls"><label class="checkbox-label"><input type="checkbox" id="autoScrollCheck" checked /><span>تمرير تلقائي</span></label><button type="button" id="clearLogsBtn" class="btn-outline-sm">مسح</button></div>
+        </div>
+        <div class="log-box" id="logBox" aria-live="polite">
+          <div class="log-line muted-text">[النظام] تم تهيئة الواجهة بنجاح. أكمل معالج الخطوات للبدء.</div>
+        </div>
+      </article>
+
+      <article class="glass-card preview-card">
+        <div class="card-header-inline">
+          <h3>معاينة المتصفح الحية</h3>
+          <span class="badge-muted" id="previewVersion">الإصدار: 0</span>
+        </div>
+        <div class="preview-placeholder" id="previewArea">
+          <p>لا توجد لقطة شاشة بعد — ستظهر المعاينة هنا عند بدء الجلسة.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+  <section id="tab-bank" class="container bank-section" hidden><div class="stats-grid"><div class="stat-card"><small>إجمالي الأسئلة</small><strong id="statTotal">0</strong></div><div class="stat-card"><small>المستويات</small><strong id="statLevels">0</strong></div><div class="stat-card"><small>أسئلة الاختبارات</small><strong id="statExams">0</strong></div><div class="stat-card"><small>المتاح للنسخ</small><strong id="statUnlocked">0</strong></div></div><div class="glass-card" style="margin-bottom:16px;"><div class="bank-filters"><input type="search" id="bankSearchInput" placeholder="ابحث في الأسئلة أو الإجابات..." /><select id="bankSubjectFilter"><option value="all">كل المواد</option></select><select id="bankLevelFilter"><option value="all">كل المستويات</option><option value="1">المستوى 1</option><option value="2">المستوى 2</option><option value="3">المستوى 3</option></select><select id="bankTypeFilter"><option value="all">دروس واختبارات</option><option value="lesson">دروس فقط</option><option value="exam">اختبارات فقط</option></select></div><div id="bankListContainer" class="bank-list"></div><div class="pagination-bar"><button type="button" id="bankPrevBtn" class="btn-outline-sm">السابق</button><span class="muted-text" id="bankPageInfo">صفحة 1</span><button type="button" id="bankNextBtn" class="btn-outline-sm">التالي</button></div></div></section>
+
+
+  <div class="modal-backdrop" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden><div class="glass-card modal-card"><div class="card-header-inline"><h3 id="modalTitle">انضم إلى مجتمع التحديثات</h3><button type="button" id="closeModalBtn" class="btn-outline-sm">إغلاق</button></div><p class="muted-text" style="margin-bottom:16px;">تابع آخر التحديثات وملفات قاعدة الإجابات عبر Telegram.</p><a href="https://t.me/YOUR_CHANNEL" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="display:block;">فتح قناة Telegram</a></div></div><div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <script type="module" src="./src/js/app.js"></script>
+</body>
+</html>

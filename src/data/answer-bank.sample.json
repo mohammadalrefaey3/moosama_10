@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "source": "Licensed Educational Sample Set",
+    "license": "CC-BY-4.0 / Internal Demo",
+    "updatedAt": "2026-11-30T00:00:00Z"
+  },
+  "questions": [
+    {
+      "id": "q-101",
+      "subjectId": "python2",
+      "subjectTitle": "برمجة بايثون - تانية ثانوي",
+      "level": 1,
+      "type": "lesson",
+      "question": "ما الدالة المستخدمة لطباعة المخرجات في لغة Python؟",
+      "answer": "print()",
+      "locked": false
+    },
+    {
+      "id": "q-102",
+      "subjectId": "python2",
+      "subjectTitle": "برمجة بايثون - تانية ثانوي",
+      "level": 2,
+      "type": "exam",
+      "question": "ما نوع البيانات الناتج عن التعبير type(3.14) في بايثون؟",
+      "answer": "float",
+      "locked": false
+    },
+    {
+      "id": "q-103",
+      "subjectId": "python2_en",
+      "subjectTitle": "Python Programming - Grade 11",
+      "level": 3,
+      "type": "exam",
+      "question": "Which keyword is used to define a function in Python?",
+      "answer": "def",
+      "locked": true
+    },
+    {
+      "id": "q-104",
+      "subjectId": "java2",
+      "subjectTitle": "برمجة جافا - تانية ثانوي",
+      "level": 1,
+      "type": "lesson",
+      "question": "ما الكلمة المحجوزة لتعريف متغير عددي صحيح في Java؟",
+      "answer": "int",
+      "locked": false
+    },
+    {
+      "id": "q-105",
+      "subjectId": "java2",
+      "subjectTitle": "برمجة جافا - تانية ثانوي",
+      "level": 2,
+      "type": "exam",
+      "question": "ما الدالة الرئيسية التي يبدأ منها تنفيذ أي برنامج Java؟",
+      "answer": "public static void main(String[] args)",
+      "locked": false
+    },
+    {
+      "id": "q-106",
+      "subjectId": "finance",
+      "subjectTitle": "الثقافة المالية - تانية ثانوي",
+      "level": 1,
+      "type": "lesson",
+      "question": "ما الفرق الأساسي بين الادخار والاستثمار؟",
+      "answer": "الادخار حفظ للمال بمخاطرة منخفضة، بينما الاستثمار توظيف للمال لتحقيق عائد مستقبلي.",
+      "locked": false
+    },
+    {
+      "id": "q-107",
+      "subjectId": "finance_en",
+      "subjectTitle": "Financial Literacy - Grade 11",
+      "level": 2,
+      "type": "exam",
+      "question": "What does ROI stand for in financial analysis?",
+      "answer": "Return on Investment",
+      "locked": true
+    },
+    {
+      "id": "q-108",
+      "subjectId": "java1",
+      "subjectTitle": "برمجة جافا - أولى ثانوي",
+      "level": 1,
+      "type": "lesson",
+      "question": "ما الرمز المستخدم لإنهاء كل جملة برمجية في Java؟",
+      "answer": "; (Semicolon)",
+      "locked": false
+    }
+  ]
+}
